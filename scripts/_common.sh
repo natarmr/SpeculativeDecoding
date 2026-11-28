@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Shared Colab helpers. Source this file, do not run directly.
+
+pack_and_upload() {
+  local session="$1"
+  tar -czf /tmp/specdec_repo.tar.gz \
+    --exclude='.git' \
+    --exclude='results/logs/*' \
+    --exclude='results/raw/*' \
+    --exclude='results/plots/*' \
+    -C "$HOME" specdec
+  colab upload -s "$session" /tmp/specdec_repo.tar.gz /content/specdec_repo.tar.gz
+  printf '%%bash\nmkdir -p /content/specdec\ntar -xzf /content/specdec_repo.tar.gz -C /content\necho UNPACK_OK\n' \
+    | colab exec -s "$session" --timeout 120
+}
+
+download_results() {
+  local session="$1"
+  mkdir -p "$HOME/specdec/results/raw" "$HOME/specdec/results/logs" "$HOME/specdec/results/plots"
+  for f in pilot.json run_summary.json table2.csv table4.csv summary.md; do
+    colab download -s "$session" "/content/specdec/results/$f" "$HOME/specdec/results/$f" 2>/dev/null || true
+  done
+  for task in ende cnn_dm; do
+    for d in t5-small t5-base; do
+      for t in 0 1; do
+        for g in 1 3 5 7; do
+          local name="${task}_${d}_t${t}_g${g}.jsonl"
+          colab download -s "$session" "/content/specdec/results/raw/$name" \
+            "$HOME/specdec/results/raw/$name" 2>/dev/null || true
+        done
+      done
+    done
+  done
+  for name in alpha_vs_gamma.png speedup_vs_gamma.png; do
+    colab download -s "$session" "/content/specdec/results/plots/$name" \
+      "$HOME/specdec/results/plots/$name" 2>/dev/null || true
+  done
+}
