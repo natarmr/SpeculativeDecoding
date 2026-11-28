@@ -10,8 +10,8 @@ pack_and_upload() {
     --exclude='results/plots/*' \
     -C "$HOME" specdec
   colab upload -s "$session" /tmp/specdec_repo.tar.gz /content/specdec_repo.tar.gz
-  printf '%%bash\nmkdir -p /content/specdec\ntar -xzf /content/specdec_repo.tar.gz -C /content\necho UNPACK_OK\n' \
-    | colab exec -s "$session" --timeout 120
+  colab upload -s "$session" "$HOME/specdec/scripts/unpack_driver.py" /content/unpack_driver.py
+  colab exec -s "$session" -f "$HOME/specdec/scripts/unpack_driver.py" --timeout 120
 }
 
 download_results() {
