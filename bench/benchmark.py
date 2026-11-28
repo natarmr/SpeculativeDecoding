@@ -116,7 +116,16 @@ def run_example(prompt, cfg, target_w, draft_w, model, tok, example_id, c_info):
     ))
 
     def ntok(seq):
-        return len(seq) - 1 if isinstance(seq, (list, tuple)) else int(seq.shape[-1]) - inputs.input_ids.shape[-1]
+        return len(seq) - 1 if isinstance(seq, (list, tuple)) else int(seq.shape[-1])
+
+    # transformers 5 `generate` returns generated tokens only (including the
+    # decoder start token); older versions returned input+generated.  Detect
+    # the old form by checking the prefix.
+    in_len = int(inputs.input_ids.shape[-1])
+    hf_tokens = int(gen_out.shape[-1])
+    if hf_tokens >= in_len and torch.equal(gen_out[0, :in_len], inputs.input_ids[0]):
+        hf_tokens -= in_len
+    hf_tokens = max(hf_tokens - 1, 0)  # exclude decoder start token
 
     c, cd, ct = c_info
     return {
@@ -133,7 +142,9 @@ def run_example(prompt, cfg, target_w, draft_w, model, tok, example_id, c_info):
         "max_new_tokens": max_new,
         "baseline_tokens": ntok(base_seq),
         "baseline_sec": base_sec,
-        "hf_generate_tokens": ntok(gen_out),
+        "hf_generate_tokens": hf_tokens,
+        "input_len": in_len,
+        "hf_out_len": int(gen_out.shape[-1]),
         "hf_generate_sec": hf_sec,
         "spec_tokens": ntok(spec_seq),
         "spec_sec": spec_sec,
@@ -192,6 +203,8 @@ def run_config(cfg, n, pilot=False):
             rec = run_example(prompts[eid], cfg, tw, dw, model, tok, eid, c_info)
             f.write(json.dumps(rec) + "\n")
             f.flush()
+            if (eid - WARMUP_EXAMPLES + 1) % 10 == 0:
+                print(f"[progress] {cfg} {eid - WARMUP_EXAMPLES + 1}/{n} elapsed={time.perf_counter()-started:.0f}s", flush=True)
     elapsed = time.perf_counter() - started
     return {"config": cfg, "n": n, "elapsed_sec": elapsed, "sec_per_example": elapsed / max(n, 1), "c": c_info[0]}
 

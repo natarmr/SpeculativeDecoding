@@ -6,7 +6,9 @@ DRAFT_MODELS = ("google-t5/t5-small", "google-t5/t5-base")
 TEMPERATURES = (0.0, 1.0)
 GAMMAS = (1, 3, 5, 7)
 SEED = 42
-MAX_NEW_TOKENS = {"ende": 128, "cnn_dm": 128}
+# 64 keeps 50 examples/config × 32 configs inside a free-tier session.
+# The 3-example pilot used 128; the full run uses 64 (documented deviation).
+MAX_NEW_TOKENS = {"ende": 64, "cnn_dm": 64}
 MAX_INPUT_TOKENS = 512
 WARMUP_EXAMPLES = 2
 DTYPE = "float32"
