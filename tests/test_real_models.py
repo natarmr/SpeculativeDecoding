@@ -35,9 +35,11 @@ def _uncached_logits(wrapper, ids, enc):
             encoder_attention_mask=enc["mask"],
             return_dict=True,
         )
+        logits = wrapper.model.lm_head(out.last_hidden_state)
     else:
         out = wrapper.model(input_ids=ids_t, return_dict=True)
-    return out.logits[0].float()
+        logits = out.logits
+    return logits[0].float()
 
 
 @pytest.mark.parametrize("name", [T5_MODEL, GPT_MODEL])

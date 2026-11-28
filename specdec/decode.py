@@ -36,7 +36,14 @@ def truncate_cache(cache, length: int):
     if cache is None:
         return None
     if hasattr(cache, "crop"):
-        cache.crop(length)
+        current = cache_length(cache)
+        if length > current:
+            raise ValueError(f"Cannot grow cache from {current} to {length}")
+        if length < current:
+            # transformers >= 4.5x: a negative argument removes that many
+            # tokens from the end (a positive argument is the legacy form and
+            # is rejected by current versions).
+            cache.crop(length - current)
         return cache
     if isinstance(cache, (tuple, list)) and len(cache) > 0:
         return tuple(
@@ -129,7 +136,9 @@ class Seq2SeqWrapper(BaseWrapper):
             return_dict=True,
         )
         out = self.model.decoder(**kwargs)
-        return out.logits[0], out.past_key_values
+        # transformers 5.x: the bare decoder no longer applies the LM head.
+        logits = self.model.lm_head(out.last_hidden_state)
+        return logits[0], out.past_key_values
 
     def step(self, token_id, cache, enc=None):
         logits, new_cache = self._forward([token_id], cache, enc)

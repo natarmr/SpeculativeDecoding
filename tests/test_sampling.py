@@ -85,4 +85,4 @@ def test_residual_distribution_normalizes():
     q = torch.tensor([0.4, 0.2, 0.4])
     r = residual_distribution(p, q)
     assert torch.allclose(r.sum(), torch.tensor(1.0), atol=1e-6)
-    assert torch.allclose(r, torch.tensor([0.0, 0.5, 0.0]), atol=1e-6)
+    assert torch.allclose(r, torch.tensor([0.0, 1.0, 0.0]), atol=1e-6)
