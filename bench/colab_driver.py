@@ -7,4 +7,7 @@ os.chdir("/content/specdec")
 
 from bench.benchmark import main  # noqa: E402
 
-main(os.environ.get("BENCH_ARGS", "--mode pilot").split())
+# `--env` values with spaces are split by the CLI, so use commas and `=`.
+raw = os.environ.get("BENCH_ARGS", "--mode=pilot")
+main(raw.replace(",", " ").split())
+

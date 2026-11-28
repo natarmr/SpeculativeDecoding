@@ -7,4 +7,9 @@ os.chdir("/content/specdec")
 
 import pytest  # noqa: E402
 
-raise SystemExit(pytest.main(os.environ.get("PYTEST_ARGS", "-q tests").split()))
+raw = os.environ.get("PYTEST_ARGS", "-q,tests")
+code = pytest.main(raw.replace(",", " ").split())
+print("PYTEST_EXIT", code)
+if code:
+    raise RuntimeError(f"pytest failed with exit code {code}")
+

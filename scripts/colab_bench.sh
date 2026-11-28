@@ -16,13 +16,13 @@ pack_and_upload "$SESSION"
 
 # Pilot: 3 examples per configuration, timed.
 colab exec -s "$SESSION" -f "$HOME/specdec/bench/colab_driver.py" \
-  --env BENCH_ARGS="--mode pilot" --timeout 1800
+  --env BENCH_ARGS=--mode=pilot --timeout 1800
 download_results "$SESSION"
 
 # Full runs in chunks so results survive disconnects.
 for ((offset = 0; offset < NCONFIGS; offset += CHUNK)); do
   colab exec -s "$SESSION" -f "$HOME/specdec/bench/colab_driver.py" \
-    --env "BENCH_ARGS=--mode full --N ${N} --config-offset ${offset} --config-count ${CHUNK}" \
+    --env "BENCH_ARGS=--mode=full,--N=${N},--config-offset=${offset},--config-count=${CHUNK}" \
     --timeout 3600
   download_results "$SESSION"
 done
