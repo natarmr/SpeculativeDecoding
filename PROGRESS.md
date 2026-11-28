@@ -21,11 +21,23 @@
 - `tests/`, `bench/`, `scripts/`, README, PROGRESS written.
 - Not yet copied to `~/specdec`, not yet committed, not yet executed.
 
-## Phase 2 — Correctness tests
+## Phase 2 — Correctness tests (done)
 
-Not started. Next: copy repo into WSL, git init + commit, run
-`./scripts/colab_tests.sh`, fix any failures, commit.
+- First Colab run: 22 passed, 7 failed. Causes:
+  1. transformers 5.x bare T5 decoder no longer exposes `.logits` (need `lm_head`).
+  2. `DynamicCache.crop` now takes a negative count of tokens to remove, not a
+     final absolute length.
+  3. One wrong expected residual vector in my own test (`max(0,p-q)` normalizes
+     to `[0,1,0]`, not `[0,0.5,0]`).
+- Fixed all three (no test weakened or tolerance changed). Second run:
+  **29 passed, 0 failed** in 98.93 s on Colab T4.
+- Covered: chi-square exactness (p=q, disjoint, zero entries, random), toy
+  Markov sequence distributions for gamma 0/1/3/5, greedy equality on tiny T5
+  and GPT-2, cached-vs-uncached logits after rollback, all six Table 1 rows,
+  and p=q giving alpha≈1 with gamma+1 tokens/step.
+- Logs: `results/logs/specdec-tests.md`. Committed each fix.
 
 ## Phase 3 — Benchmarks
 
-Not started.
+In progress. Next: run the 3-example pilot on Colab T4, record time per
+configuration, then choose N and chunk size for the full run.
