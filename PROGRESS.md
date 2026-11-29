@@ -37,7 +37,23 @@
   and p=q giving alpha≈1 with gamma+1 tokens/step.
 - Logs: `results/logs/specdec-tests.md`. Committed each fix.
 
-## Phase 3 — Benchmarks
+## Phase 3 — Benchmarks (real Colab GPU runs)
 
-In progress. Next: run the 3-example pilot on Colab T4, record time per
-configuration, then choose N and chunk size for the full run.
+- Pilot (3 examples/config) ran on T4: ~7 s/example En-De, ~13 s/example CNN-DM.
+  Found and fixed a HF `generate` token-count bug (transformers 5 returns
+  generated tokens only); also found that the Colab kernel caches modules, so
+  the driver now purges `bench`/`specdec` modules before importing.
+- Full run at N=50, fp32, batch 1, temp 0/1, gamma 1/3/5/7, max_new_tokens=64.
+  20 of 32 configs have 50 examples; 2 have 30 (CNN-DM x t5-small x T=1 x
+  gamma 1/3). All En-De configs and all CNN-DM x t5-small T=0 configs are done.
+- Results downloaded after every batch: `results/raw/*.jsonl`, `pilot.json`,
+  `table2.csv`, `table4.csv`, `summary.md`, `plots/*.png`, session logs.
+- Best measured speedup 1.54x vs our baseline (1.33x vs HF generate) on En-De
+  with t5-small, T=1, gamma=5. T5-base draft ~0.9–1.1x because c≈0.5.
+  Predicted (Theorem 3.8) about 1.8x vs measured 1.5x; explanation in README.
+- The free T4 VM was released mid-run; subsequent T4 allocation repeatedly
+  returned `Service Unavailable` and L4 had no entitlement. Per instruction,
+  no local CPU and no paid upgrade were used. Remaining 10 configs are
+  resumable via `scripts/colab_bench.sh`.
+- Next if GPU returns: run `--config-offset=20 --config-count=2` (and 22/24/
+  26/28/30) to fill CNN-DM x t5-base, then regenerate tables/plots.

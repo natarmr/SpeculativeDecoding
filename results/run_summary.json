@@ -176,5 +176,863 @@
     "elapsed_sec": 70.73027306199947,
     "sec_per_example": 4.715351537466631,
     "c": 0.28495676476195
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-small",
+      1.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 72.96783986300034,
+    "sec_per_example": 4.864522657533356,
+    "c": 0.2846753851635092
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-small",
+      1.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 72.50368652500038,
+    "sec_per_example": 4.833579101666691,
+    "c": 0.2760509441608359
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-small",
+      1.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 50.19745088200034,
+    "sec_per_example": 3.346496725466689,
+    "c": 0.27223610507038093
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-small",
+      1.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 50.318502748000355,
+    "sec_per_example": 3.3545668498666905,
+    "c": 0.30430016345864086
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-small",
+      1.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 72.0454028969998,
+    "sec_per_example": 4.803026859799987,
+    "c": 0.28570848583969494
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-small",
+      1.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 72.74073561800014,
+    "sec_per_example": 4.849382374533343,
+    "c": 0.2789747019717135
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-small",
+      1.0,
+      5
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 25.14586593599961,
+    "sec_per_example": 5.0291731871999215,
+    "c": 0.27360875205766366
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-small",
+      1.0,
+      7
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 25.917751881000186,
+    "sec_per_example": 5.183550376200037,
+    "c": 0.2804057999077703
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 84.64462931900016,
+    "sec_per_example": 5.642975287933344,
+    "c": 0.5372550406080345
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 78.98367945800055,
+    "sec_per_example": 5.26557863053337,
+    "c": 0.5272744243573044
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 58.253982193999946,
+    "sec_per_example": 3.8835988129333296,
+    "c": 0.5130479859838967
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 55.73559487700004,
+    "sec_per_example": 3.7157063251333358,
+    "c": 0.516856322207529
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 84.37887657699957,
+    "sec_per_example": 5.625258438466639,
+    "c": 0.5028247183189266
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 80.62081996400048,
+    "sec_per_example": 5.374721330933365,
+    "c": 0.5288265220938367
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      1
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 31.268816826999682,
+    "sec_per_example": 6.253763365399936,
+    "c": 0.5223234999101292
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      3
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 28.706162239999685,
+    "sec_per_example": 5.741232447999937,
+    "c": 0.5166589261518878
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 81.3457881639988,
+    "sec_per_example": 5.423052544266587,
+    "c": 0.5103624840709998
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 82.02723791599965,
+    "sec_per_example": 5.46848252773331,
+    "c": 0.49814908322855345
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 56.246952477999,
+    "sec_per_example": 3.7497968318666,
+    "c": 0.5130228215491531
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 56.619074971999,
+    "sec_per_example": 3.7746049981332663,
+    "c": 0.5149709034221508
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 81.47252059300081,
+    "sec_per_example": 5.4315013728667205,
+    "c": 0.5643240095500398
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 81.84404916200037,
+    "sec_per_example": 5.456269944133358,
+    "c": 0.5172654773553632
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      5
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 28.000679724000292,
+    "sec_per_example": 5.6001359448000585,
+    "c": 0.4062466119216751
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      0.0,
+      7
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 29.28873655299867,
+    "sec_per_example": 5.857747310599734,
+    "c": 0.5054729850029515
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 86.05369101500037,
+    "sec_per_example": 5.736912734333358,
+    "c": 0.5205065345258585
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 80.30290820899972,
+    "sec_per_example": 5.353527213933315,
+    "c": 0.6881104009630645
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 59.851495184999294,
+    "sec_per_example": 3.990099678999953,
+    "c": 0.5196558389481257
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 55.594292204999874,
+    "sec_per_example": 3.7062861469999917,
+    "c": 0.5068963693740067
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 83.8607939980011,
+    "sec_per_example": 5.59071959986674,
+    "c": 0.5056753320775088
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 79.60359935800079,
+    "sec_per_example": 5.30690662386672,
+    "c": 0.5075617620191428
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 8.88789123099923,
+    "sec_per_example": 0.5925260820666154,
+    "c": 0.5178465014442079
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 7.746219718001157,
+    "sec_per_example": 0.5164146478667438,
+    "c": 0.5097453832728309
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 8.58371390100001,
+    "sec_per_example": 0.5722475934000006,
+    "c": 0.4830283652282296
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 7.748896357001286,
+    "sec_per_example": 0.5165930904667524,
+    "c": 0.5176867546176338
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 8.790552336000474,
+    "sec_per_example": 0.5860368224000315,
+    "c": 0.510763026753549
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 8.34401788499963,
+    "sec_per_example": 0.5562678589999753,
+    "c": 0.5173415767077671
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      1
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 30.7608200149989,
+    "sec_per_example": 6.15216400299978,
+    "c": 0.5170007729655733
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      3
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 28.519597579999754,
+    "sec_per_example": 5.703919515999951,
+    "c": 0.48020002104088344
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 78.98882996300017,
+    "sec_per_example": 5.2659219975333444,
+    "c": 0.5134858091209319
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 80.90967356799956,
+    "sec_per_example": 5.393978237866637,
+    "c": 0.5179287606116166
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 55.63714895999874,
+    "sec_per_example": 3.709143263999916,
+    "c": 0.5160481658336794
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 56.236772387999736,
+    "sec_per_example": 3.7491181591999823,
+    "c": 0.5188741232841424
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 80.83762133600067,
+    "sec_per_example": 5.389174755733378,
+    "c": 0.5127984343517392
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 81.3991127850004,
+    "sec_per_example": 5.426607519000027,
+    "c": 0.38457803281601327
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      5
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 28.55348682499971,
+    "sec_per_example": 5.710697364999942,
+    "c": 0.5147077561247079
+  },
+  {
+    "config": [
+      "ende",
+      "google-t5/t5-base",
+      1.0,
+      7
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 28.398028947000057,
+    "sec_per_example": 5.679605789400012,
+    "c": 0.5118756559369168
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 117.10285435900005,
+    "sec_per_example": 7.80685695726667,
+    "c": 0.27895036658557953
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 111.5049258830004,
+    "sec_per_example": 7.4336617255333595,
+    "c": 0.2830538471241974
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 126.20961994800018,
+    "sec_per_example": 8.413974663200012,
+    "c": 0.2827817637212608
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 119.4236417739994,
+    "sec_per_example": 7.961576118266627,
+    "c": 0.28307350218568683
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 127.01536090100126,
+    "sec_per_example": 8.467690726733418,
+    "c": 0.2814892385187136
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 120.12902720800048,
+    "sec_per_example": 8.008601813866699,
+    "c": 0.30933507444729064
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      1
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 51.40343122000013,
+    "sec_per_example": 10.280686244000027,
+    "c": 0.2847829867878532
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      3
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 47.961035627000456,
+    "sec_per_example": 9.59220712540009,
+    "c": 0.2802655638115709
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 113.54644062700027,
+    "sec_per_example": 7.569762708466684,
+    "c": 0.27756360688889153
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 115.99674721400152,
+    "sec_per_example": 7.733116480933434,
+    "c": 0.2835385678750344
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 120.83209163200081,
+    "sec_per_example": 8.05547277546672,
+    "c": 0.2853276800942935
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 120.74880206099988,
+    "sec_per_example": 8.049920137399992,
+    "c": 0.2768955620973338
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      5
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 119.01648924999972,
+    "sec_per_example": 7.934432616666649,
+    "c": 0.2808368448450148
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      7
+    ],
+    "n": 15,
+    "example_offset": 32,
+    "elapsed_sec": 121.48136929300017,
+    "sec_per_example": 8.098757952866679,
+    "c": 0.38609413314472324
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      5
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 50.43893968000157,
+    "sec_per_example": 10.087787936000314,
+    "c": 0.28545359751785504
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      0.0,
+      7
+    ],
+    "n": 5,
+    "example_offset": 47,
+    "elapsed_sec": 51.029613505999805,
+    "sec_per_example": 10.205922701199961,
+    "c": 0.2752290720133989
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      1.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 122.4267642629984,
+    "sec_per_example": 8.161784284199893,
+    "c": 0.27981711510711504
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      1.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 115.24764923799921,
+    "sec_per_example": 7.683176615866614,
+    "c": 0.279455662894694
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      1.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 129.59708881400002,
+    "sec_per_example": 8.639805920933334,
+    "c": 0.2157170312321625
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      1.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 17,
+    "elapsed_sec": 120.85886425600074,
+    "sec_per_example": 8.057257617066716,
+    "c": 0.275495638510009
   }
 ]

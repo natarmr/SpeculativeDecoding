@@ -81,10 +81,40 @@ and re-run the chunk command from `scripts/colab_bench.sh`.
   Theorem 3.8 with measured `alpha` and `c`; the operations factor uses
   Theorem 3.11 with `c_hat` approximated by the parameter-count ratio.
 
-## Results
+## Results (real measurements, Colab Tesla T4, fp32, batch 1)
 
-See `results/summary.md`, `results/table2.csv`, `results/table4.csv`,
-`results/raw/*.jsonl`, and `results/plots/`. (Filled in after the real runs.)
+All numbers below are from actual Colab GPU runs; see `results/raw/*.jsonl` for
+one JSON line per example, `results/table2.csv` / `results/table4.csv`, and
+`results/summary.md` for the full table. Plots: `results/plots/`.
+
+- **En-De, T5-small draft, temperature 0:** alpha 0.84–0.87; best measured
+  speedup **1.51x** vs our autoregressive baseline at gamma=5 (**1.34x** vs HF
+  `generate`). Temperature 1: best **1.54x** / **1.33x** at gamma=5.
+- **CNN/DailyMail, T5-small draft:** alpha ~0.80; best **1.40x** vs our baseline
+  (**1.26x** vs HF `generate`) at gamma=3, T=0; **1.37x** / **1.22x** at T=1.
+- **T5-base draft:** alpha is higher (~0.88–0.90) but the measured cost
+  coefficient c is ~0.5 (vs ~0.28 for T5-small). Most configurations are at or
+  below 1x — e.g. En-De T=0 gamma=1 gives 0.91x vs our baseline and 0.79x vs
+  HF `generate`. This is a real result: the draft is simply too expensive on
+  this hardware. Theorem 3.8 predicts 1.25x because it assumes c is small;
+  with c≈0.5 the margin disappears once Python/KV-cache overhead is included.
+- **Predicted vs measured:** Theorem 3.8 with measured alpha and c predicts
+  1.79x for the best configuration where 1.54x was measured. The gap comes
+  from (a) Python-level cache rollback and sampling overhead not in the model,
+  (b) the assumption that gamma+1 target passes run at no extra walltime (we
+  run them as one batched pass, but the T4 is not compute-idle), and (c) the
+  i.i.d. beta approximation.
+- **Operations** grow up to ~2.1x at gamma=7 (Theorem 3.11, c_hat from parameter
+  ratio), reproducing the paper's speed/operations trade-off qualitatively.
+
+### Coverage / incomplete configurations
+
+20 of 32 configurations have 50 examples each (2 more have 30). The remaining
+CNN/DailyMail x T5-base configurations could not be completed: after the free
+T4 VM was released mid-run, T4 allocation repeatedly returned
+`Service Unavailable` and L4 was not entitled on this account. No local CPU was
+used. Re-running `scripts/colab_bench.sh` on the existing raw JSONL files is
+resumable and will fill the gaps when a T4 is available.
 
 ## Deviations from the paper
 
@@ -96,3 +126,11 @@ See `results/summary.md`, `results/table2.csv`, `results/table4.csv`,
 5. Beam search (Appendix A.4) and lenience (Appendix A.5) are out of scope.
 6. The paper's baselines are optimized T5X; ours are HF `generate` plus a shared
    autoregressive loop.
+7. Full run uses `max_new_tokens=64` (the 3-example pilot used 128) to fit a
+   free-tier session.
+8. Two CNN/DailyMail x T5-small configurations have 30 examples instead of 50;
+   10 CNN/DailyMail x T5-base configurations are missing because T4 allocation
+   failed after the VM was released. All missing runs are resumable.
+9. The Colab kernel caches imported modules between `colab exec` calls; the
+   benchmark driver purges `bench`/`specdec` modules before importing so updated
+   uploads take effect.
