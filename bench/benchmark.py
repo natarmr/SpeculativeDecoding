@@ -164,7 +164,7 @@ def config_path(cfg):
     return os.path.join(RAW_DIR, f"{task}_{name}_t{temp:g}_g{gamma}.jsonl")
 
 
-def run_config(cfg, n, pilot=False):
+def run_config(cfg, n, pilot=False, example_offset=WARMUP_EXAMPLES):
     os.makedirs(RAW_DIR, exist_ok=True)
     path = config_path(cfg)
     done = set()
@@ -180,7 +180,7 @@ def run_config(cfg, n, pilot=False):
     dmodel, _ = get_model(draft_name)
     tw = build_wrapper(model, tok, temperature=cfg[2], device=DEVICE)
     dw = build_wrapper(dmodel, get_model(draft_name)[1], temperature=cfg[2], device=DEVICE)
-    prompts = load_prompts(cfg[0], min(n + WARMUP_EXAMPLES, 2000))
+    prompts = load_prompts(cfg[0], min(n + example_offset, 2000))
     c_info = None
     started = time.perf_counter()
     with open(path, "a") as f:
@@ -197,7 +197,7 @@ def run_config(cfg, n, pilot=False):
             tok.bos_token_id if tok.bos_token_id is not None else tok.eos_token_id
         )
         c_info = measure_c(tw, dw, enc_t, enc_d, [start])
-        for eid in range(WARMUP_EXAMPLES, WARMUP_EXAMPLES + n):
+        for eid in range(example_offset, example_offset + n):
             if eid in done:
                 continue
             rec = run_example(prompts[eid], cfg, tw, dw, model, tok, eid, c_info)
@@ -206,7 +206,8 @@ def run_config(cfg, n, pilot=False):
             if (eid - WARMUP_EXAMPLES + 1) % 10 == 0:
                 print(f"[progress] {cfg} {eid - WARMUP_EXAMPLES + 1}/{n} elapsed={time.perf_counter()-started:.0f}s", flush=True)
     elapsed = time.perf_counter() - started
-    return {"config": cfg, "n": n, "elapsed_sec": elapsed, "sec_per_example": elapsed / max(n, 1), "c": c_info[0]}
+    return {"config": cfg, "n": n, "example_offset": example_offset,
+            "elapsed_sec": elapsed, "sec_per_example": elapsed / max(n, 1), "c": c_info[0]}
 
 
 def main(argv=None):
@@ -219,6 +220,8 @@ def main(argv=None):
     ap.add_argument("--draft")
     ap.add_argument("--temp", type=float)
     ap.add_argument("--gamma", type=int)
+    ap.add_argument("--example-offset", type=int, default=WARMUP_EXAMPLES)
+    ap.add_argument("--example-count", type=int, default=0)
     args = ap.parse_args(argv)
 
     all_cfg = configs()
@@ -233,8 +236,9 @@ def main(argv=None):
     all_cfg = all_cfg[args.config_offset:]
     if args.config_count:
         all_cfg = all_cfg[:args.config_count]
-    n = 3 if args.mode == "pilot" else args.N
-    summaries = [run_config(cfg, n, pilot=(args.mode == "pilot")) for cfg in all_cfg]
+    n = 3 if args.mode == "pilot" else (args.example_count or args.N)
+    offset = WARMUP_EXAMPLES if args.mode == "pilot" else args.example_offset
+    summaries = [run_config(cfg, n, pilot=(args.mode == "pilot"), example_offset=offset) for cfg in all_cfg]
     out = os.path.join(ROOT, "results", "pilot.json" if args.mode == "pilot" else "run_summary.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     existing = []

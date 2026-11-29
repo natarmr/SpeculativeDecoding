@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # One command (from WSL) for the full Colab benchmark.
-# Usage: N=50 CHUNK=8 GPU=T4 ./scripts/colab_bench.sh [session-name]
+# Usage: N=50 CHUNK=2 BATCH=15 GPU=T4 ./scripts/colab_bench.sh [session-name]
+# Small exec batches keep each `colab exec` below the free-tier websocket timeout.
 set -euo pipefail
 N="${N:-50}"
-CHUNK="${CHUNK:-8}"
+CHUNK="${CHUNK:-2}"
+BATCH="${BATCH:-15}"
 NCONFIGS="${NCONFIGS:-32}"
 SESSION="${1:-specdec-bench}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -19,12 +21,16 @@ colab exec -s "$SESSION" -f "$HOME/specdec/bench/colab_driver.py" \
   --env BENCH_ARGS=--mode=pilot --timeout 1800
 download_results "$SESSION"
 
-# Full runs in chunks so results survive disconnects.
+# Full runs in small resumable chunks.
 for ((offset = 0; offset < NCONFIGS; offset += CHUNK)); do
-  colab exec -s "$SESSION" -f "$HOME/specdec/bench/colab_driver.py" \
-    --env "BENCH_ARGS=--mode=full,--N=${N},--config-offset=${offset},--config-count=${CHUNK}" \
-    --timeout 3600
-  download_results "$SESSION"
+  for ((start = 2; start < N + 2; start += BATCH)); do
+    count=$((N + 2 - start))
+    if ((count > BATCH)); then count=$((BATCH)); fi
+    colab exec -s "$SESSION" -f "$HOME/specdec/bench/colab_driver.py" \
+      --env "BENCH_ARGS=--mode=full,--N=${N},--config-offset=${offset},--config-count=${CHUNK},--example-offset=${start},--example-count=${count}" \
+      --timeout 900
+    download_results "$SESSION"
+  done
 done
 
 colab exec -s "$SESSION" -f "$HOME/specdec/bench/results_driver.py" --timeout 300
