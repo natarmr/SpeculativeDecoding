@@ -78,5 +78,20 @@ n-gram draft + alpha. Decoder-only pair fixed as gpt2-medium + distilgpt2, N=20.
 - Real bug fixed: `NgramDraft.step` did not initialize its state on the first
   step (KeyError). Long-lived Colab kernels keep stale bytecode, so new tests
   are run in a freshly created session.
-- Next: confirm all tests pass, run the four GPU experiments in short batches,
-  download/verify results, regenerate tables, update README, stop all sessions.
+- All tests pass on a fresh Colab session: **39 passed, 4 skipped** (the 4
+  precision tests skip on CPU; they are exercised by the GPU precision run).
+- Precision check on T4: fp16 and bf16 greedy speculative output matches fp32
+  on all 3 En-De prompts (top1 agreement 1.0). Saved `results/precision.json`.
+- n-gram alpha measured on t5-large: unigram 0.0084, bigram 0.00004 (low
+  because counts come from a single prompt rather than a corpus). Saved
+  `results/alpha_ngram.json`. Fixed two real bugs found here: dense VxV bigram
+  matrix caused kernel OOM (now sparse counts) and device mismatch.
+- Adaptive gamma measured on 10 En-De prompts: 29.21 ms/token vs 34.81 ms/token
+  fixed gamma=5 (~1.19x). Saved `results/adaptive_gamma.json`.
+- Decoder-only suite (gpt2-medium + distilgpt2, N=20, 8 configs) nearly done;
+  final batch running.
+- Decoder-only suite complete: 8 configs x 20 examples on T4;
+  `results/table2_lm.csv` shows 0.79–1.01x speedups despite alpha ~0.62 —
+  explained in README (optimized HF baseline + Python overhead).
+- Tables/plots regenerated and downloaded; all sessions stopped.
+- Done.

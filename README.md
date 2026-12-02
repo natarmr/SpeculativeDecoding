@@ -135,7 +135,21 @@ Beyond the original scope, this repo also includes:
    draft, unconditional prompts, T∈{0,1}, gamma∈{1,3,5,7}, N=20;
    results in `results/raw/lm_*.jsonl` and `results/table2_lm.csv`.
 4. **n-gram drafts** (`specdec/drafts.py`): smoothed unigram and bigram drafts
-   with exactness tests; measured alpha in `results/alpha_ngram.json`.
+   with exactness tests; measured alpha in `results/alpha_ngram.json`. The
+   measured alpha is very low (~0.008 unigram) because counts come from one
+   prompt, not a task corpus as in the paper (which reports ~0.2 for bigram);
+   this is documented as a deviation, not a speedup claim.
+5. **Results:** fp16/bf16 greedy output matches fp32 100% on the tested
+   prompts; adaptive gamma measured 29.21 ms/token vs 34.81 ms/token for the
+   fixed gamma=5 baseline (~1.19x) on 10 En-De prompts with c=0.28.
+6. **Decoder-only suite (gpt2-medium / distilgpt2, N=20):** alpha ~0.62–0.64
+   and measured c ~0.30, but speedups are 0.79–1.01x (see
+   `results/table2_lm.csv`). This is a real result, not a missing measurement:
+   for small decoder-only models HF `generate` is already highly optimized,
+   while our Python draft loop plus two cache rollbacks per step adds overhead
+   that exceeds the theoretical gain (Theorem 3.8 predicts ~1.2x at gamma=3
+   with these alpha/c values). The hardware is not compute-starved here, so
+   the paper's concurrency assumption does not pay off.
 
 ## Deviations from the paper
 

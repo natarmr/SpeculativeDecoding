@@ -1,0 +1,210 @@
+[
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      0.0,
+      1
+    ],
+    "n": 10,
+    "example_offset": 2,
+    "elapsed_sec": 42.52208606099998,
+    "sec_per_example": 4.252208606099998,
+    "c": 0.3077270413879799
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      0.0,
+      3
+    ],
+    "n": 10,
+    "example_offset": 2,
+    "elapsed_sec": 41.34516276399995,
+    "sec_per_example": 4.134516276399995,
+    "c": 0.30537027499053293
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      0.0,
+      1
+    ],
+    "n": 10,
+    "example_offset": 12,
+    "elapsed_sec": 41.859864743,
+    "sec_per_example": 4.1859864743,
+    "c": 0.29165160056161904
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      0.0,
+      3
+    ],
+    "n": 10,
+    "example_offset": 12,
+    "elapsed_sec": 41.441499805000035,
+    "sec_per_example": 4.1441499805000035,
+    "c": 0.3084409982713658
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      0.0,
+      5
+    ],
+    "n": 10,
+    "example_offset": 12,
+    "elapsed_sec": 43.67744162600002,
+    "sec_per_example": 4.367744162600002,
+    "c": 0.3412348858534543
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      0.0,
+      5
+    ],
+    "n": 10,
+    "example_offset": 2,
+    "elapsed_sec": 43.191324630000054,
+    "sec_per_example": 4.319132463000005,
+    "c": 0.2973275839516875
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      0.0,
+      7
+    ],
+    "n": 10,
+    "example_offset": 12,
+    "elapsed_sec": 47.61407658500002,
+    "sec_per_example": 4.761407658500002,
+    "c": 0.2955005962475506
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      0.0,
+      7
+    ],
+    "n": 10,
+    "example_offset": 2,
+    "elapsed_sec": 47.60849655600009,
+    "sec_per_example": 4.760849655600009,
+    "c": 0.2889244563996575
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      1.0,
+      1
+    ],
+    "n": 10,
+    "example_offset": 12,
+    "elapsed_sec": 42.27340526000012,
+    "sec_per_example": 4.227340526000011,
+    "c": 0.30037514975821455
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      1.0,
+      1
+    ],
+    "n": 10,
+    "example_offset": 2,
+    "elapsed_sec": 41.263105680999615,
+    "sec_per_example": 4.126310568099962,
+    "c": 0.30236870472636485
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      1.0,
+      3
+    ],
+    "n": 10,
+    "example_offset": 12,
+    "elapsed_sec": 41.231085091000296,
+    "sec_per_example": 4.12310850910003,
+    "c": 0.30382526796155174
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      1.0,
+      3
+    ],
+    "n": 10,
+    "example_offset": 2,
+    "elapsed_sec": 41.008933092999996,
+    "sec_per_example": 4.1008933093,
+    "c": 0.30301870948860765
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      1.0,
+      5
+    ],
+    "n": 10,
+    "example_offset": 12,
+    "elapsed_sec": 41.89886632100024,
+    "sec_per_example": 4.189886632100024,
+    "c": 0.2928802447924871
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      1.0,
+      5
+    ],
+    "n": 10,
+    "example_offset": 2,
+    "elapsed_sec": 43.927908390000084,
+    "sec_per_example": 4.392790839000009,
+    "c": 0.30609053243412143
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      1.0,
+      7
+    ],
+    "n": 10,
+    "example_offset": 12,
+    "elapsed_sec": 44.866433084000164,
+    "sec_per_example": 4.486643308400017,
+    "c": 0.29936583668989264
+  },
+  {
+    "config": [
+      "lm",
+      "distilgpt2",
+      1.0,
+      7
+    ],
+    "n": 10,
+    "example_offset": 2,
+    "elapsed_sec": 47.15482794199988,
+    "sec_per_example": 4.715482794199988,
+    "c": 0.29071005440612413
+  }
+]

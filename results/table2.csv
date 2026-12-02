@@ -23,3 +23,11 @@ ende,t5-small,1.0,1,0.876,1.17,50
 ende,t5-small,1.0,3,0.861,1.53,50
 ende,t5-small,1.0,5,0.866,1.54,50
 ende,t5-small,1.0,7,0.847,1.45,50
+lm,distilgpt2,0.0,1,0.581,0.96,20
+lm,distilgpt2,0.0,3,0.614,0.96,20
+lm,distilgpt2,0.0,5,0.625,0.89,20
+lm,distilgpt2,0.0,7,0.633,0.79,20
+lm,distilgpt2,1.0,1,0.636,0.94,20
+lm,distilgpt2,1.0,3,0.638,1.01,20
+lm,distilgpt2,1.0,5,0.621,0.87,20
+lm,distilgpt2,1.0,7,0.629,0.8,20
