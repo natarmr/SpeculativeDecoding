@@ -79,6 +79,9 @@ def main():
 
     write_csv("table2.csv", ["task", "draft", "temp", "gamma", "alpha", "speedup", "n"], table2)
     write_csv("table4.csv", ["task", "draft", "temp", "gamma", "alpha", "c", "exp", "emp"], table4)
+    lm_rows = [r for r in table2 if r[0] == "lm"]
+    if lm_rows:
+        write_csv("table2_lm.csv", ["task", "draft", "temp", "gamma", "alpha", "speedup", "n"], lm_rows)
     path = os.path.join(OUT, "summary.md")
     with open(path, "w") as f:
         f.write("# Results (scaled-down replication)\n\n")

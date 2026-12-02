@@ -62,3 +62,26 @@ def table1_expected() -> list[tuple[float, int, float, float]]:
         (0.9, 2, 1.11, 2.71),
         (0.9, 10, 1.60, 6.86),
     ]
+
+
+def oracle_walltime_factor(alpha: float, c: float = 0.0) -> float:
+    """§3.5 upper bound with an oracle gamma: E[tokens] = 1/(1-alpha).
+
+    The paper notes this can be ~60% higher than the best fixed-gamma factor
+    for typical alpha and c when compute is unbounded.  ``c`` is accepted for
+    symmetry with :func:`walltime_factor`; the oracle bound in the paper is
+    stated for c=0.
+    """
+    if abs(alpha - 1.0) < 1e-12:
+        return float("inf")
+    return 1.0 / ((1.0 - alpha) * (1.0 + c))
+
+
+def adaptive_gamma(alpha_hat: float, c: float, max_gamma: int = 16) -> int:
+    """Choose gamma per step from a running estimate of beta.
+
+    §3.5 suggests varying gamma during inference.  We use the current estimate
+    of alpha as a plug-in to the integer maximizer of Theorem 3.8.
+    """
+    a = min(max(float(alpha_hat), 0.0), 1.0 - 1e-9)
+    return optimal_gamma(a, c, max_gamma)

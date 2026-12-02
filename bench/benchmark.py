@@ -9,15 +9,18 @@ import statistics
 import time
 
 import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoModelForSeq2SeqLM, AutoTokenizer
 
 from bench.config import (
     DTYPE,
+    LM_DRAFT,
+    LM_TARGET,
     MAX_NEW_TOKENS,
     SEED,
     TARGET_MODEL,
     WARMUP_EXAMPLES,
     configs,
+    lm_configs,
 )
 from bench.data import load_prompts, tokenize
 from specdec.decode import (
@@ -38,10 +41,11 @@ def get_model(name: str, dtype=DTYPE_TORCH):
     key = (name, str(dtype))
     if key not in _MODEL_CACHE:
         tok = AutoTokenizer.from_pretrained(name)
+        cls = AutoModelForCausalLM if name in (LM_TARGET, LM_DRAFT) else AutoModelForSeq2SeqLM
         try:
-            model = AutoModelForSeq2SeqLM.from_pretrained(name, dtype=dtype)
+            model = cls.from_pretrained(name, dtype=dtype)
         except TypeError:
-            model = AutoModelForSeq2SeqLM.from_pretrained(name, torch_dtype=dtype)
+            model = cls.from_pretrained(name, torch_dtype=dtype)
         model = model.to(DEVICE).eval()
         _MODEL_CACHE[key] = (model, tok)
     return _MODEL_CACHE[key]
@@ -94,13 +98,14 @@ def run_example(prompt, cfg, target_w, draft_w, model, tok, example_id, c_info):
     ))
 
     # 2. Hugging Face generate (so the baseline is not artificially slow).
+    pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     gen_kwargs = dict(
         input_ids=inputs.input_ids,
         attention_mask=inputs.attention_mask,
         max_new_tokens=max_new,
         num_beams=1,
         do_sample=(temp > 0),
-        pad_token_id=tok.pad_token_id,
+        pad_token_id=pad_id,
     )
     if target_w.is_encoder_decoder:
         gen_kwargs["decoder_start_token_id"] = start
@@ -135,7 +140,7 @@ def run_example(prompt, cfg, target_w, draft_w, model, tok, example_id, c_info):
         "gamma": gamma,
         "seed": SEED,
         "example_id": example_id,
-        "target_model": TARGET_MODEL,
+        "target_model": target_name,
         "dtype": DTYPE,
         "device": DEVICE.type,
         "gpu_name": torch.cuda.get_device_name(0) if DEVICE.type == "cuda" else None,
@@ -175,7 +180,8 @@ def run_config(cfg, n, pilot=False, example_offset=WARMUP_EXAMPLES):
                     done.add(json.loads(line)["example_id"])
                 except json.JSONDecodeError:
                     continue
-    model, tok = get_model(TARGET_MODEL)
+    target_name = LM_TARGET if cfg[0] == "lm" else TARGET_MODEL
+    model, tok = get_model(target_name)
     draft_name = cfg[1]
     dmodel, _ = get_model(draft_name)
     tw = build_wrapper(model, tok, temperature=cfg[2], device=DEVICE)
@@ -220,11 +226,12 @@ def main(argv=None):
     ap.add_argument("--draft")
     ap.add_argument("--temp", type=float)
     ap.add_argument("--gamma", type=int)
+    ap.add_argument("--suite", choices=["t5", "lm"], default="t5")
     ap.add_argument("--example-offset", type=int, default=WARMUP_EXAMPLES)
     ap.add_argument("--example-count", type=int, default=0)
     args = ap.parse_args(argv)
 
-    all_cfg = configs()
+    all_cfg = configs() if args.suite == "t5" else lm_configs()
     if args.task:
         all_cfg = [c for c in all_cfg if c[0] == args.task]
     if args.draft:
@@ -239,7 +246,10 @@ def main(argv=None):
     n = 3 if args.mode == "pilot" else (args.example_count or args.N)
     offset = WARMUP_EXAMPLES if args.mode == "pilot" else args.example_offset
     summaries = [run_config(cfg, n, pilot=(args.mode == "pilot"), example_offset=offset) for cfg in all_cfg]
-    out = os.path.join(ROOT, "results", "pilot.json" if args.mode == "pilot" else "run_summary.json")
+    base = "pilot.json" if args.mode == "pilot" else "run_summary.json"
+    if args.suite == "lm":
+        base = base.replace(".json", "_lm.json")
+    out = os.path.join(ROOT, "results", base)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     existing = []
     if os.path.exists(out):

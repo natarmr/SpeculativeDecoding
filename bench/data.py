@@ -18,6 +18,17 @@ def load_prompts(task: str, n: int, seed: int = SEED) -> list[str]:
         ds = load_dataset("abisee/cnn_dailymail", "3.0.0", split="test")
         field = "article"
         key = None
+    elif task == "lm":
+        # Deterministic unconditional-language-modeling prompts, in the spirit
+        # of the paper's lm1b experiment.
+        base = [
+            "The meaning of life is", "In the beginning there was", "Scientists discovered that",
+            "The quick brown fox", "It was the best of times", "The capital of France is",
+            "Artificial intelligence is", "The weather today", "A journey of a thousand miles",
+            "The secret to happiness", "In a distant galaxy", "History teaches us that",
+        ]
+        idx = random.Random(seed).sample(range(len(base)), n)
+        return [base[i] for i in idx]
     else:
         raise ValueError(task)
     idx = random.Random(seed).sample(range(len(ds)), n)

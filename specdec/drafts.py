@@ -82,3 +82,49 @@ class PromptCopyDraft:
             probs = self.fallback.clone()
         # Return logits whose softmax is exactly `probs`.
         return torch.log(probs.clamp_min(1e-12)), state
+
+
+class NgramDraft:
+    """Negligible-cost unigram/bigram draft (§3.6, §4.2).
+
+    Counts are built once from the prompt tokens; the bigram distribution is
+    conditioned on the most recent token and smoothed toward the unigram.
+    Any resulting q is valid for speculative sampling.
+
+    ``step`` returns log-probabilities for compatibility with ``standardize``.
+    """
+
+    def __init__(self, vocab_size: int, order: int = 2, epsilon: float = 0.1):
+        if order not in (1, 2):
+            raise ValueError("only unigram (1) and bigram (2) are implemented")
+        self.vocab_size = int(vocab_size)
+        self.order = order
+        self.epsilon = epsilon
+        self.temperature = 1.0
+        self.top_k = None
+
+    def encode(self, input_ids, attention_mask=None):
+        ids = torch.as_tensor(input_ids)
+        if ids.dim() > 1:
+            ids = ids[0]
+        tokens = [int(x) for x in ids.tolist()]
+        uni = torch.zeros(self.vocab_size)
+        for t in tokens:
+            uni[t] += 1.0
+        uni = (uni + self.epsilon) / (uni.sum() + self.epsilon * self.vocab_size)
+        bi = torch.full((self.vocab_size, self.vocab_size), self.epsilon)
+        for prev, nxt in zip(tokens, tokens[1:]):
+            bi[prev, nxt] += 1.0
+        bi = bi / bi.sum(-1, keepdim=True)
+        return {"unigram": uni, "bigram": bi, "history": []}
+
+    def step(self, token_id, state, enc=None):
+        if state is None or enc is None:
+            raise ValueError("NgramDraft needs encode() output")
+        state = dict(state)
+        state["history"] = list(state["history"]) + [int(token_id)]
+        if self.order == 1:
+            probs = enc["unigram"]
+        else:
+            probs = enc["bigram"][int(token_id)]
+        return torch.log(probs.clamp_min(1e-12)), state
