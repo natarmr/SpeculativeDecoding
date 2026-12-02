@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections import Counter, defaultdict
+
 import torch
 
 
@@ -112,11 +114,11 @@ class NgramDraft:
         for t in tokens:
             uni[t] += 1.0
         uni = (uni + self.epsilon) / (uni.sum() + self.epsilon * self.vocab_size)
-        bi = torch.full((self.vocab_size, self.vocab_size), self.epsilon)
+        # Sparse counts: a dense VxV matrix would use ~4 GB for T5's vocab.
+        bi = defaultdict(Counter)
         for prev, nxt in zip(tokens, tokens[1:]):
-            bi[prev, nxt] += 1.0
-        bi = bi / bi.sum(-1, keepdim=True)
-        return {"unigram": uni, "bigram": bi, "history": []}
+            bi[prev][nxt] += 1
+        return {"unigram": uni, "bigram_counts": bi, "history": []}
 
     def step(self, token_id, state, enc=None):
         if enc is None:
@@ -126,5 +128,10 @@ class NgramDraft:
         if self.order == 1:
             probs = enc["unigram"]
         else:
-            probs = enc["bigram"][int(token_id)]
+            probs = torch.full((self.vocab_size,), self.epsilon)
+            counts = enc["bigram_counts"].get(int(token_id))
+            if counts:
+                for tok, count in counts.items():
+                    probs[tok] += count
+            probs = probs / probs.sum()
         return torch.log(probs.clamp_min(1e-12)), state
