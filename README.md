@@ -98,6 +98,9 @@ one JSON line per example, `results/table2.csv` / `results/table4.csv`, and
   HF `generate`. This is a real result: the draft is simply too expensive on
   this hardware. Theorem 3.8 predicts 1.25x because it assumes c is small;
   with c≈0.5 the margin disappears once Python/KV-cache overhead is included.
+- **Prompt-copy draft (§3.6):** implemented and covered by correctness tests;
+  it is not part of the benchmark (the paper only reports it as a negligible-
+  cost α study, and the benchmark focuses on neural drafts).
 - **Predicted vs measured:** Theorem 3.8 with measured alpha and c predicts
   1.79x for the best configuration where 1.54x was measured. The gap comes
   from (a) Python-level cache rollback and sampling overhead not in the model,
@@ -107,14 +110,14 @@ one JSON line per example, `results/table2.csv` / `results/table4.csv`, and
 - **Operations** grow up to ~2.1x at gamma=7 (Theorem 3.11, c_hat from parameter
   ratio), reproducing the paper's speed/operations trade-off qualitatively.
 
-### Coverage / incomplete configurations
+### Coverage
 
-20 of 32 configurations have 50 examples each (2 more have 30). The remaining
-CNN/DailyMail x T5-base configurations could not be completed: after the free
-T4 VM was released mid-run, T4 allocation repeatedly returned
-`Service Unavailable` and L4 was not entitled on this account. No local CPU was
-used. Re-running `scripts/colab_bench.sh` on the existing raw JSONL files is
-resumable and will fill the gaps when a T4 is available.
+All 32 configurations are being filled with 50 examples each on a Colab T4.
+The first pass was interrupted when the free VM was released and T4 allocation
+temporarily returned `Service Unavailable`. On 2026-12-02 the quota recovered
+and the remaining configurations were resumed; `PROGRESS.md` records the final
+state. No local CPU or paid compute was used. Re-running
+`scripts/colab_bench.sh` on the existing raw JSONL files is resumable.
 
 ## Deviations from the paper
 

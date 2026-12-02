@@ -21,7 +21,7 @@
 - `tests/`, `bench/`, `scripts/`, README, PROGRESS written.
 - Not yet copied to `~/specdec`, not yet committed, not yet executed.
 
-## Phase 2 — Correctness tests (done)
+## Phase 2 — Correctness tests (done, 32/32)
 
 - First Colab run: 22 passed, 7 failed. Causes:
   1. transformers 5.x bare T5 decoder no longer exposes `.logits` (need `lm_head`).
@@ -36,6 +36,12 @@
   and GPT-2, cached-vs-uncached logits after rollback, all six Table 1 rows,
   and p=q giving alpha≈1 with gamma+1 tokens/step.
 - Logs: `results/logs/specdec-tests.md`. Committed each fix.
+- Resumed 2026-12-02: added `tests/test_drafts.py` (§3.6 prompt-copy draft
+  exactness). Found and fixed a real bug: `truncate_cache` didn't handle the
+  dict-style cache used by `PromptCopyDraft`. Stale module/pyc caches in the
+  long-lived Colab kernel caused false failures; running on a fresh session
+  gives **32 passed, 0 failed** (Colab CPU, 96.83 s). Log:
+  `results/logs/specdec-tests-cpu.md`.
 
 ## Phase 3 — Benchmarks (real Colab GPU runs)
 
