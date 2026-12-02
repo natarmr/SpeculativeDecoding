@@ -20,10 +20,7 @@ def main():
     tok = AutoTokenizer.from_pretrained(TARGET_MODEL)
     model = AutoModelForSeq2SeqLM.from_pretrained(TARGET_MODEL).to(device).eval()
     # Fixed prompts avoid materializing the full WMT dataset in a free VM.
-    prompts = [
-        "translate English to German: The weather is nice today",
-        "translate English to German: I love machine learning",
-    ]
+    prompts = ["translate English to German: The weather is nice today"]
     report = {"device": str(device), "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None,
               "model": TARGET_MODEL, "drafts": {}}
     for order in (1, 2):
@@ -38,7 +35,7 @@ def main():
             dec = torch.tensor([[model.config.decoder_start_token_id]], device=device)
             past = None
             dstate = None
-            for _ in range(MAX_NEW_TOKENS["ende"]):
+            for step_i in range(16):
                 out = model.decoder(input_ids=dec[:, -1:], past_key_values=past,
                                     encoder_hidden_states=src_ids,
                                     encoder_attention_mask=inp.attention_mask,
