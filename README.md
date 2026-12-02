@@ -120,6 +120,23 @@ and the remaining configurations were resumed; `PROGRESS.md` records the final
 state. No local CPU or paid compute was used. Re-running
 `scripts/colab_bench.sh` on the existing raw JSONL files is resumable.
 
+## Phase 4 additions
+
+Beyond the original scope, this repo also includes:
+
+1. **Precision check** (`bench/precision_check.py`, `tests/test_precision.py`):
+   compares fp32 with fp16/bf16 greedy speculative output and cached logits;
+   results in `results/precision.json`.
+2. **Adaptive gamma** (`specdec/analysis.py`, `bench/adaptive_gamma.py`):
+   oracle upper bound `1/(1-alpha)` from §3.5 and a running-beta plug-in
+   selector, compared with fixed gamma=5 on real prompts;
+   results in `results/adaptive_gamma.json`.
+3. **Decoder-only suite** (`--suite lm`): `gpt2-medium` target, `distilgpt2`
+   draft, unconditional prompts, T∈{0,1}, gamma∈{1,3,5,7}, N=20;
+   results in `results/raw/lm_*.jsonl` and `results/table2_lm.csv`.
+4. **n-gram drafts** (`specdec/drafts.py`): smoothed unigram and bigram drafts
+   with exactness tests; measured alpha in `results/alpha_ngram.json`.
+
 ## Deviations from the paper
 
 1. T5-large (800M) instead of T5-XXL (11B); T4 GPU instead of TPU-v4; Hugging

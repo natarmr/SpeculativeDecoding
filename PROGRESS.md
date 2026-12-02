@@ -67,3 +67,16 @@
   gamma=5 **1.54x** (1.31x vs HF); CNN-DM t5-small T=1 gamma=3 **1.42x**
   (1.25x vs HF). Logs: `results/logs/specdec-results-final.md`.
 - Done. No sessions left running.
+
+## Phase 4 — Additional experiments (in progress)
+
+User requested: fp16/bf16 check, adaptive gamma analysis, decoder-only benchmark,
+n-gram draft + alpha. Decoder-only pair fixed as gpt2-medium + distilgpt2, N=20.
+- Code written locally: analysis oracle/adaptive helpers, `NgramDraft`,
+  `bench/precision_check.py`, `bench/alpha_ngram.py`, `bench/adaptive_gamma.py`,
+  decoder-only support in config/data/benchmark, and four new test files.
+- Real bug fixed: `NgramDraft.step` did not initialize its state on the first
+  step (KeyError). Long-lived Colab kernels keep stale bytecode, so new tests
+  are run in a freshly created session.
+- Next: confirm all tests pass, run the four GPU experiments in short batches,
+  download/verify results, regenerate tables, update README, stop all sessions.
