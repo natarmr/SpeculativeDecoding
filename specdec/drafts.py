@@ -96,7 +96,7 @@ class NgramDraft:
     ``step`` returns log-probabilities for compatibility with ``standardize``.
     """
 
-    def __init__(self, vocab_size: int, order: int = 2, epsilon: float = 0.1):
+    def __init__(self, vocab_size: int, order: int = 2, epsilon: float = 0.01):
         if order not in (1, 2):
             raise ValueError("only unigram (1) and bigram (2) are implemented")
         self.vocab_size = int(vocab_size)
@@ -105,33 +105,40 @@ class NgramDraft:
         self.temperature = 1.0
         self.top_k = None
 
+    def observe(self, token_id: int, enc) -> None:
+        """Online adaptation: add a generated token to the counts."""
+        token_id = int(token_id)
+        enc["unigram_counts"][token_id] += 1
+        hist = enc["history"]
+        if hist:
+            enc["bigram_counts"][hist[-1]][token_id] += 1
+        hist.append(token_id)
+
     def encode(self, input_ids, attention_mask=None):
         ids = torch.as_tensor(input_ids)
         if ids.dim() > 1:
             ids = ids[0]
         tokens = [int(x) for x in ids.tolist()]
-        uni = torch.zeros(self.vocab_size)
-        for t in tokens:
-            uni[t] += 1.0
-        uni = (uni + self.epsilon) / (uni.sum() + self.epsilon * self.vocab_size)
         # Sparse counts: a dense VxV matrix would use ~4 GB for T5's vocab.
+        uni_counts = Counter(tokens)
         bi = defaultdict(Counter)
         for prev, nxt in zip(tokens, tokens[1:]):
             bi[prev][nxt] += 1
-        return {"unigram": uni, "bigram_counts": bi, "history": []}
+        return {"unigram_counts": uni_counts, "bigram_counts": bi, "history": list(tokens)}
 
     def step(self, token_id, state, enc=None):
         if enc is None:
             raise ValueError("NgramDraft needs encode() output")
         state = dict(state) if state is not None else {}
         state["history"] = list(state.get("history", [])) + [int(token_id)]
+        probs = torch.full((self.vocab_size,), self.epsilon)
         if self.order == 1:
-            probs = enc["unigram"]
+            for tok, count in enc["unigram_counts"].items():
+                probs[tok] += count
         else:
-            probs = torch.full((self.vocab_size,), self.epsilon)
             counts = enc["bigram_counts"].get(int(token_id))
             if counts:
                 for tok, count in counts.items():
                     probs[tok] += count
-            probs = probs / probs.sum()
+        probs = probs / probs.sum()
         return torch.log(probs.clamp_min(1e-12)), state

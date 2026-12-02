@@ -1,0 +1,21 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "model": "google-t5/t5-large",
+  "drafts": {
+    "order1": {
+      "alpha": 7.994244567401308e-05,
+      "tokens": 6,
+      "positions": 7,
+      "predicted_speed_c0_g3": 0.2500199872092449,
+      "oracle_upper_bound_c0": 1.0000799488369796
+    },
+    "order2": {
+      "alpha": 3.5752029361901805e-05,
+      "tokens": 6,
+      "positions": 7,
+      "predicted_speed_c0_g3": 0.2500089383269038,
+      "oracle_upper_bound_c0": 1.0000357533076152
+    }
+  }
+}

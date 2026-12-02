@@ -46,6 +46,7 @@ def main():
                 total += alpha_from_probs(p_dist, q_dist)
                 count += 1
                 tok_id = sample(p_dist, rng)
+                draft.observe(tok_id, enc)
                 if tok_id == model.config.eos_token_id:
                     break
                 dec = torch.cat([dec, torch.tensor([[tok_id]], device=device)], dim=-1)
