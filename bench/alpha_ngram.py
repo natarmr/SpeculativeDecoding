@@ -39,9 +39,9 @@ def main():
                                     encoder_hidden_states=src_ids,
                                     encoder_attention_mask=inp.attention_mask,
                                     use_cache=True, return_dict=True)
-                p_dist = standardize(model.lm_head(out.last_hidden_state[0, -1]))
+                p_dist = standardize(model.lm_head(out.last_hidden_state[0, -1])).float().cpu()
                 q_logits, dstate = draft.step(int(dec[0, -1]), dstate, enc)
-                q_dist = standardize(q_logits)
+                q_dist = standardize(q_logits).float().cpu()
                 total += alpha_from_probs(p_dist, q_dist)
                 count += 1
                 tok_id = sample(p_dist, rng)
