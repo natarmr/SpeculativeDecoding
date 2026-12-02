@@ -90,8 +90,9 @@ one JSON line per example, `results/table2.csv` / `results/table4.csv`, and
 - **En-De, T5-small draft, temperature 0:** alpha 0.84–0.87; best measured
   speedup **1.51x** vs our autoregressive baseline at gamma=5 (**1.34x** vs HF
   `generate`). Temperature 1: best **1.54x** / **1.33x** at gamma=5.
-- **CNN/DailyMail, T5-small draft:** alpha ~0.80; best **1.40x** vs our baseline
-  (**1.26x** vs HF `generate`) at gamma=3, T=0; **1.37x** / **1.22x** at T=1.
+- **CNN/DailyMail, T5-small draft:** alpha ~0.80; best **1.42x** vs our baseline
+  (**1.25x** vs HF `generate`) at gamma=3, T=1; T=0 peaks at **1.40x / 1.26x**
+  at gamma=3.
 - **T5-base draft:** alpha is higher (~0.88–0.90) but the measured cost
   coefficient c is ~0.5 (vs ~0.28 for T5-small). Most configurations are at or
   below 1x — e.g. En-De T=0 gamma=1 gives 0.91x vs our baseline and 0.79x vs

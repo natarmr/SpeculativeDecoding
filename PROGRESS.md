@@ -61,5 +61,9 @@
   returned `Service Unavailable` and L4 had no entitlement. Per instruction,
   no local CPU and no paid upgrade were used. Remaining 10 configs are
   resumable via `scripts/colab_bench.sh`.
-- Next if GPU returns: run `--config-offset=20 --config-count=2` (and 22/24/
-  26/28/30) to fill CNN-DM x t5-base, then regenerate tables/plots.
+- Resumed 2026-12-02: T4 quota recovered. All 32 configs now have 50 examples
+  each (1600 JSONL lines). Tables and plots regenerated on a fresh Colab
+  session and downloaded/verified. Final best speedups: En-De t5-small T=1
+  gamma=5 **1.54x** (1.31x vs HF); CNN-DM t5-small T=1 gamma=3 **1.42x**
+  (1.25x vs HF). Logs: `results/logs/specdec-results-final.md`.
+- Done. No sessions left running.
