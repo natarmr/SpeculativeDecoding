@@ -122,7 +122,7 @@ class NgramDraft:
         if enc is None:
             raise ValueError("NgramDraft needs encode() output")
         state = dict(state) if state is not None else {}
-        state["history"] = list(state["history"]) + [int(token_id)]
+        state["history"] = list(state.get("history", [])) + [int(token_id)]
         if self.order == 1:
             probs = enc["unigram"]
         else:
