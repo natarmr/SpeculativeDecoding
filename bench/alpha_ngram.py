@@ -7,7 +7,7 @@ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 sys.path.insert(0, "/content/specdec")
 from bench.config import MAX_NEW_TOKENS, TARGET_MODEL  # noqa: E402
-from bench.data import load_prompts, tokenize  # noqa: E402
+from bench.data import tokenize  # noqa: E402
 from specdec.analysis import alpha_from_probs, oracle_walltime_factor  # noqa: E402
 from specdec.drafts import NgramDraft  # noqa: E402
 from specdec.sampling import sample, standardize  # noqa: E402
@@ -19,7 +19,11 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tok = AutoTokenizer.from_pretrained(TARGET_MODEL)
     model = AutoModelForSeq2SeqLM.from_pretrained(TARGET_MODEL).to(device).eval()
-    prompts = load_prompts("ende", 4)
+    # Fixed prompts avoid materializing the full WMT dataset in a free VM.
+    prompts = [
+        "translate English to German: The weather is nice today",
+        "translate English to German: I love machine learning",
+    ]
     report = {"device": str(device), "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None,
               "model": TARGET_MODEL, "drafts": {}}
     for order in (1, 2):
