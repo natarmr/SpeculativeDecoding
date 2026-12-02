@@ -4,11 +4,11 @@
   "model": "google-t5/t5-large",
   "drafts": {
     "order1": {
-      "alpha": 0.00045660822745828355,
+      "alpha": 0.008388065941328396,
       "tokens": 6,
       "positions": 7,
-      "predicted_speed_c0_g3": 0.2501142042034326,
-      "oracle_upper_bound_c0": 1.000456816813774
+      "predicted_speed_c0_g3": 0.25211475394323757,
+      "oracle_upper_bound_c0": 1.0084590207653068
     },
     "order2": {
       "alpha": 3.5752029361901805e-05,

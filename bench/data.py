@@ -27,8 +27,10 @@ def load_prompts(task: str, n: int, seed: int = SEED) -> list[str]:
             "Artificial intelligence is", "The weather today", "A journey of a thousand miles",
             "The secret to happiness", "In a distant galaxy", "History teaches us that",
         ]
-        idx = random.Random(seed).sample(range(len(base)), n)
-        return [base[i] for i in idx]
+        rng = random.Random(seed)
+        # Prompts are a fixed small pool; sample with replacement so any N
+        # can be requested (warm-up + measured examples).
+        return [base[i] for i in rng.choices(range(len(base)), k=n)]
     else:
         raise ValueError(task)
     idx = random.Random(seed).sample(range(len(ds)), n)
