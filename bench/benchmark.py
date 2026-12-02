@@ -74,7 +74,7 @@ def measure_c(target_w, draft_w, enc_t, enc_d, dec_ids, repeats=20):
     return statistics.median(ds) / statistics.median(ts), statistics.median(ds), statistics.median(ts)
 
 
-def run_example(prompt, cfg, target_w, draft_w, model, tok, example_id, c_info):
+def run_example(prompt, cfg, target_w, draft_w, model, tok, example_id, c_info, target_name):
     task, draft_name, temp, gamma = cfg
     max_new = MAX_NEW_TOKENS[task]
     enc_t = enc_d = None
@@ -191,7 +191,7 @@ def run_config(cfg, n, pilot=False, example_offset=WARMUP_EXAMPLES):
     started = time.perf_counter()
     with open(path, "a") as f:
         for eid in range(WARMUP_EXAMPLES):
-            run_example(prompts[eid], cfg, tw, dw, model, tok, eid, (0.0, 0.0, 0.0))
+            run_example(prompts[eid], cfg, tw, dw, model, tok, eid, (0.0, 0.0, 0.0), target_name)
         # Measure c once per config on a warm prompt.
         enc_t = enc_d = None
         if tw.is_encoder_decoder:
@@ -206,7 +206,7 @@ def run_config(cfg, n, pilot=False, example_offset=WARMUP_EXAMPLES):
         for eid in range(example_offset, example_offset + n):
             if eid in done:
                 continue
-            rec = run_example(prompts[eid], cfg, tw, dw, model, tok, eid, c_info)
+            rec = run_example(prompts[eid], cfg, tw, dw, model, tok, eid, c_info, target_name)
             f.write(json.dumps(rec) + "\n")
             f.flush()
             if (eid - WARMUP_EXAMPLES + 1) % 10 == 0:
