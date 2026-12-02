@@ -119,9 +119,9 @@ class NgramDraft:
         return {"unigram": uni, "bigram": bi, "history": []}
 
     def step(self, token_id, state, enc=None):
-        if state is None or enc is None:
+        if enc is None:
             raise ValueError("NgramDraft needs encode() output")
-        state = dict(state)
+        state = dict(state) if state is not None else {}
         state["history"] = list(state["history"]) + [int(token_id)]
         if self.order == 1:
             probs = enc["unigram"]
