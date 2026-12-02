@@ -113,12 +113,13 @@ one JSON line per example, `results/table2.csv` / `results/table4.csv`, and
 
 ### Coverage
 
-All 32 configurations are being filled with 50 examples each on a Colab T4.
-The first pass was interrupted when the free VM was released and T4 allocation
-temporarily returned `Service Unavailable`. On 2026-12-02 the quota recovered
-and the remaining configurations were resumed; `PROGRESS.md` records the final
-state. No local CPU or paid compute was used. Re-running
-`scripts/colab_bench.sh` on the existing raw JSONL files is resumable.
+**24 of 32 T5 configurations** are complete with 50 examples each (1,200
+examples) on a Colab T4. The eight missing configurations are all
+CNN/DailyMail × t5-base: the free VM was released mid-run and T4 allocation
+then repeatedly failed with `Service Unavailable` / zero compute units. No
+local CPU or paid compute was used. Re-running `scripts/colab_bench.sh` on the
+existing raw JSONL files is resumable. The decoder-only suite is separate and
+complete (8 configurations × 20 examples). See `docs/03_STATISTICS.md`.
 
 ## Phase 4 additions
 

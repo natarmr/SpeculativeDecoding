@@ -61,14 +61,16 @@
   returned `Service Unavailable` and L4 had no entitlement. Per instruction,
   no local CPU and no paid upgrade were used. Remaining 10 configs are
   resumable via `scripts/colab_bench.sh`.
-- Resumed 2026-12-02: T4 quota recovered. All 32 configs now have 50 examples
-  each (1600 JSONL lines). Tables and plots regenerated on a fresh Colab
-  session and downloaded/verified. Final best speedups: En-De t5-small T=1
-  gamma=5 **1.54x** (1.31x vs HF); CNN-DM t5-small T=1 gamma=3 **1.42x**
-  (1.25x vs HF). Logs: `results/logs/specdec-results-final.md`.
-- Done. No sessions left running.
+- Resumed 2026-12-02: T4 quota recovered. Final verified coverage is **24 of
+  32** T5 configurations with 50 examples each (1,200 T5 JSONL lines). The 8
+  CNN/DailyMail × t5-base configurations remain incomplete because T4
+  allocation failed again. Tables and plots were regenerated and downloaded.
+  Best speedups: En-De t5-small T=1 gamma=5 **1.54x** (1.34x vs HF); CNN-DM
+  t5-small T=1 gamma=3 **1.42x** (1.26x vs HF).
+  Logs: `results/logs/specdec-results-final.md`.
+- No sessions left running.
 
-## Phase 4 — Additional experiments (in progress)
+## Phase 4 — Additional experiments (complete)
 
 User requested: fp16/bf16 check, adaptive gamma analysis, decoder-only benchmark,
 n-gram draft + alpha. Decoder-only pair fixed as gpt2-medium + distilgpt2, N=20.
@@ -88,10 +90,12 @@ n-gram draft + alpha. Decoder-only pair fixed as gpt2-medium + distilgpt2, N=20.
   matrix caused kernel OOM (now sparse counts) and device mismatch.
 - Adaptive gamma measured on 10 En-De prompts: 29.21 ms/token vs 34.81 ms/token
   fixed gamma=5 (~1.19x). Saved `results/adaptive_gamma.json`.
-- Decoder-only suite (gpt2-medium + distilgpt2, N=20, 8 configs) nearly done;
-  final batch running.
 - Decoder-only suite complete: 8 configs x 20 examples on T4;
   `results/table2_lm.csv` shows 0.79–1.01x speedups despite alpha ~0.62 —
   explained in README (optimized HF baseline + Python overhead).
 - Tables/plots regenerated and downloaded; all sessions stopped.
+- Documentation added: `docs/01_PAPER.md`, `docs/02_ENGINEERING.md`,
+  `docs/03_STATISTICS.md`.
+- Repo copied to Windows `D:\Code\speculativedecoding\specdec`; WSL copy kept as
+  backup. Project-created temp files consolidated into `_scratch/`.
 - Done.
