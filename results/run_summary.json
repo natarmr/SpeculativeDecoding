@@ -1034,5 +1034,31 @@
     "elapsed_sec": 120.85886425600074,
     "sec_per_example": 8.057257617066716,
     "c": 0.275495638510009
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      1.0,
+      1
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 120.11749822699994,
+    "sec_per_example": 8.00783321513333,
+    "c": 0.2830593765961103
+  },
+  {
+    "config": [
+      "cnn_dm",
+      "google-t5/t5-small",
+      1.0,
+      3
+    ],
+    "n": 15,
+    "example_offset": 2,
+    "elapsed_sec": 106.119471062,
+    "sec_per_example": 7.074631404133333,
+    "c": 0.30820069521313215
   }
 ]
