@@ -16,3 +16,4 @@ token.json
 keyring_pass.cfg
 paper.pdf
 *.tar.gz
+_scratch/
