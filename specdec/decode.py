@@ -26,13 +26,16 @@ def cache_length(cache) -> int:
         return 0
     if hasattr(cache, "get_seq_length"):
         return int(cache.get_seq_length())
+    if isinstance(cache, dict) and "history" in cache:
+        # PromptCopyDraft state: one history entry per consumed token.
+        return len(cache["history"])
     if isinstance(cache, (tuple, list)) and len(cache) > 0:
         return int(cache[0][0].shape[-2])
     raise TypeError(f"Unsupported cache type: {type(cache)}")
 
 
 def truncate_cache(cache, length: int):
-    """Crop a cache in place when possible; return the (possibly new) cache."""
+    """Crop a cache to `length` tokens; return the (possibly new) cache."""
     if cache is None:
         return None
     if hasattr(cache, "crop"):
@@ -45,6 +48,10 @@ def truncate_cache(cache, length: int):
             # is rejected by current versions).
             cache.crop(length - current)
         return cache
+    if isinstance(cache, dict) and "history" in cache:
+        out = dict(cache)
+        out["history"] = list(cache["history"])[:length]
+        return out
     if isinstance(cache, (tuple, list)) and len(cache) > 0:
         return tuple(
             (k[..., :length, :], v[..., :length, :]) for k, v in cache
