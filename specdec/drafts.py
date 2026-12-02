@@ -96,7 +96,7 @@ class NgramDraft:
     ``step`` returns log-probabilities for compatibility with ``standardize``.
     """
 
-    def __init__(self, vocab_size: int, order: int = 2, epsilon: float = 0.01):
+    def __init__(self, vocab_size: int, order: int = 2, epsilon: float = 1e-6):
         if order not in (1, 2):
             raise ValueError("only unigram (1) and bigram (2) are implemented")
         self.vocab_size = int(vocab_size)
